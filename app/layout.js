@@ -1,3 +1,4 @@
+import { GoogleTagManager } from "@next/third-parties/google";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "leaflet/dist/leaflet.css";
 import { Inter } from "next/font/google";
@@ -66,6 +67,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="id" className={inter.variable}>
+      <GoogleTagManager gtmId="GTM-M992QDQN" />
       <body>{children}</body>
     </html>
   );
