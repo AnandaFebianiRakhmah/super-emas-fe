@@ -42,7 +42,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color: #fff;
   transition: transform .45s var(--ease-out), background .35s ease, box-shadow .35s ease;
 }
-.se-navbar.is-hidden { transform: translateY(-150%); }
 .se-navbar-inner {
   display: flex;
   align-items: center;

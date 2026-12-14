@@ -19,21 +19,14 @@ const links = [
 
 export default function NextNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    let previousY = window.scrollY;
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      setIsScrolled(currentY > 24);
-      setIsHidden(currentY > 140 && currentY > previousY + 4 && !menuOpen);
-      if (currentY < 40 || currentY < previousY - 4) setIsHidden(false);
-      previousY = currentY;
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [menuOpen]);
+  }, []);
 
   useEffect(() => {
     document.body.classList.toggle("se-menu-open", menuOpen);
@@ -41,7 +34,7 @@ export default function NextNavbar() {
   }, [menuOpen]);
 
   return (
-    <nav className={`se-navbar${isScrolled ? " is-scrolled" : ""}${isHidden ? " is-hidden" : ""}${menuOpen ? " menu-open" : ""}`} aria-label="Navigasi utama">
+    <nav className={`se-navbar${isScrolled ? " is-scrolled" : ""}${menuOpen ? " menu-open" : ""}`} aria-label="Navigasi utama">
       <div className="se-navbar-inner">
         <Link href="/" className="se-wordmark" aria-label="Super Emas, beranda" onClick={() => setMenuOpen(false)}>
           <Image src="/images/super-emas-logo.png" alt="Super Emas" width={190} height={40} priority />
